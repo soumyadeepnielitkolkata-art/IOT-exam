@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NIELIT O Level (M4-R5) Practical Coding Test — 20 Programs</title>
+    <title>O Level (M1-R5.1) IoT Practical Coding Test — 25 Programs (i–xxv)</title>
     <style>
         * {
             box-sizing: border-box;
@@ -36,7 +36,7 @@
         }
         header h1 {
             margin: 0;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             color: #0f172a;
         }
         .score-pill {
@@ -51,7 +51,7 @@
         .layout {
             flex: 1;
             display: grid;
-            grid-template-columns: 250px 1fr;
+            grid-template-columns: 270px 1fr;
             min-height: calc(100vh - 64px);
         }
         @media (max-width: 768px) {
@@ -69,7 +69,7 @@
             padding: 18px;
         }
         .sidebar-title {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: #475569;
@@ -78,16 +78,17 @@
         }
         .q-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 7px;
         }
         .q-btn {
             background: #ffffff;
             color: #334155;
             border: 1px solid #cbd5e1;
-            padding: 10px 0;
+            padding: 9px 0;
             border-radius: 6px;
             font-weight: 600;
+            font-size: 0.82rem;
             cursor: pointer;
             transition: all 0.15s;
         }
@@ -122,7 +123,7 @@
         }
         .q-top h2 {
             margin: 0;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: #0f172a;
         }
         .badge {
@@ -141,9 +142,10 @@
             padding: 14px 18px;
             border-radius: 6px;
             color: #1e293b;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             line-height: 1.55;
             margin-bottom: 16px;
+            white-space: pre-line;
         }
         .editor-bar {
             display: flex;
@@ -167,14 +169,14 @@
         textarea#code-editor {
             flex: 1;
             width: 100%;
-            min-height: 320px;
+            min-height: 310px;
             background: #ffffff;
             color: #0f172a;
             border: 1px solid #94a3b8;
             border-radius: 8px;
             padding: 16px;
             font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 1rem;
+            font-size: 0.98rem;
             line-height: 1.5;
             resize: vertical;
         }
@@ -217,7 +219,7 @@
             padding: 12px 16px;
             border-radius: 6px;
             font-family: 'Consolas', monospace;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             white-space: pre-wrap;
             display: none;
         }
@@ -239,19 +241,19 @@
 
 <div class="app">
     <header>
-        <h1>NIELIT O Level (M4-R5) Practical Coding Test — 20 Programs</h1>
-        <div class="score-pill" id="score-pill">Solved: 0 / 20</div>
+        <h1>19.4 Internet of Things and Its Applications (M1-R5.1) — 25 Programs (i–xxv)</h1>
+        <div class="score-pill" id="score-pill">Solved: 0 / 25</div>
     </header>
 
     <div class="layout">
         <aside class="sidebar">
-            <div class="sidebar-title">Select Question (1–20)</div>
+            <div class="sidebar-title">Select Exercise (i–xxv)</div>
             <div class="q-grid" id="q-grid"></div>
         </aside>
 
         <main class="workspace">
             <div class="q-top">
-                <h2 id="q-title">Question 1</h2>
+                <h2 id="q-title">Exercise i</h2>
                 <span class="badge" id="q-badge">Topic</span>
             </div>
 
@@ -283,104 +285,129 @@
 <script>
 const questions = [
     {
-        id: 1, title: "Question 1: Multi-LED Pattern Switcher", tag: "Arrays & Modulo",
-        desc: "Control 4 LEDs on pins {10, 11, 12, 13} using a push button on pin 7 (INPUT_PULLUP). Each press cycles pattern (0 to 3) using modulo (% 4) with 250ms debounce: Pattern 0 = All ON; Pattern 1 = Running chase (120ms delay); Pattern 2 = Alternating (i % 2); Pattern 3 = All OFF.",
-        solution: `const int leds[] = {10, 11, 12, 13};\nconst int btnPin = 7;\nint pattern = 0;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);\n  pinMode(btnPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    pattern = (pattern + 1) % 4;\n    delay(250);\n  }\n  if (pattern == 0) {\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], HIGH);\n  } else if (pattern == 1) {\n    for (int i = 0; i < 4; i++) {\n      digitalWrite(leds[i], HIGH);\n      delay(120);\n      digitalWrite(leds[i], LOW);\n    }\n  } else if (pattern == 2) {\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], i % 2);\n  } else {\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], LOW);\n  }\n}`
+        roman: "i", title: "Exercise i: Blink Default LED (2s Delay)", tag: "Built-in LED",
+        desc: "Write a program to Blink default Light Emitting Diode(LED) on Arduino board with the delay of 2 sec.",
+        solution: `const int ledPin = LED_BUILTIN;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(ledPin, HIGH);\n  delay(2000);\n  digitalWrite(ledPin, LOW);\n  delay(2000);\n}`
     },
     {
-        id: 2, title: "Question 2: PWM LED Brightness Controller", tag: "PWM & min/max",
-        desc: "Control LED brightness (initial value 128) on PWM pin 9 using two INPUT_PULLUP buttons: pin 2 increases brightness by 15 (capped at 255 using min), and pin 3 decreases brightness by 15 (floored at 0 using max), each with delay(100). Output using analogWrite().",
-        solution: `const int ledPin = 9;\nconst int incPin = 2;\nconst int decPin = 3;\nint brightness = 128;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  pinMode(incPin, INPUT_PULLUP);\n  pinMode(decPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(incPin) == LOW) {\n    brightness = min(255, brightness + 15);\n    delay(100);\n  }\n  if (digitalRead(decPin) == LOW) {\n    brightness = max(0, brightness - 15);\n    delay(100);\n  }\n  analogWrite(ledPin, brightness);\n}`
+        roman: "ii", title: "Exercise ii: Alternate Blink Pins 10, 11, 12, 13 (1s)", tag: "Digital I/O",
+        desc: "Write a program to interface LEDs on pin no. 10,11,12,13 and blink alternatively at the delay of 1 sec.",
+        solution: `const int leds[] = {10, 11, 12, 13};\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < 4; i++) digitalWrite(leds[i], i % 2 == 0 ? HIGH : LOW);\n  delay(1000);\n  for (int i = 0; i < 4; i++) digitalWrite(leds[i], i % 2 == 0 ? LOW : HIGH);\n  delay(1000);\n}`
     },
     {
-        id: 3, title: "Question 3: RGB LED State Selector", tag: "RGB & Modulo",
-        desc: "Connect an RGB LED to pins 9 (Red), 10 (Green), and 11 (Blue), and a push button to pin 2 (INPUT_PULLUP). Each button press increments state modulo 3 with delay(250), lighting Red on state 0, Green on state 1, and Blue on state 2.",
-        solution: `const int redPin = 9;\nconst int greenPin = 10;\nconst int bluePin = 11;\nconst int btnPin = 2;\nint state = 0;\n\nvoid setup() {\n  pinMode(redPin, OUTPUT);\n  pinMode(greenPin, OUTPUT);\n  pinMode(bluePin, OUTPUT);\n  pinMode(btnPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    state = (state + 1) % 3;\n    delay(250);\n  }\n  digitalWrite(redPin, state == 0 ? HIGH : LOW);\n  digitalWrite(greenPin, state == 1 ? HIGH : LOW);\n  digitalWrite(bluePin, state == 2 ? HIGH : LOW);\n}`
+        roman: "iii", title: "Exercise iii: LED Patterns on Pins 10, 11, 12, 13", tag: "LED Patterns",
+        desc: "Write a program to run pattern(s) on LEDs connect at pins 10,11,12,13.\nPattern 1: on,off,off,off -> off,on,off,off -> off,off,on,off -> off,off,off,on\nPattern 2: on,on,off,off -> off,on,on,off -> off,off,on,on",
+        solution: `const int leds[] = {10, 11, 12, 13};\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);\n}\n\nvoid applyPattern(int a, int b, int c, int d) {\n  digitalWrite(leds[0], a);\n  digitalWrite(leds[1], b);\n  digitalWrite(leds[2], c);\n  digitalWrite(leds[3], d);\n  delay(400);\n}\n\nvoid loop() {\n  applyPattern(1, 0, 0, 0);\n  applyPattern(0, 1, 0, 0);\n  applyPattern(0, 0, 1, 0);\n  applyPattern(0, 0, 0, 1);\n  applyPattern(1, 1, 0, 0);\n  applyPattern(0, 1, 1, 0);\n  applyPattern(0, 0, 1, 1);\n}`
     },
     {
-        id: 4, title: "Question 4: 16x2 LCD Elapsed Time Display", tag: "LiquidCrystal",
-        desc: "Include <LiquidCrystal.h> and initialize LiquidCrystal lcd(12, 11, 5, 4, 3, 2). In setup(), start a 16x2 LCD and print \"Hello World!\". In loop(), set cursor to (0, 1) and print \"Time: \" followed by millis() / 1000 and \"s   \".",
-        solution: `#include <LiquidCrystal.h>\n\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\n\nvoid setup() {\n  lcd.begin(16, 2);\n  lcd.print("Hello World!");\n}\n\nvoid loop() {\n  lcd.setCursor(0, 1);\n  lcd.print("Time: ");\n  lcd.print(millis() / 1000);\n  lcd.print("s   ");\n}`
+        roman: "iv", title: "Exercise iv: Buzzer ON/OFF with 1s Delay", tag: "Buzzer",
+        desc: "Write a program to interface buzzer with Arduino board to buzz on/off with the delay of 1sec.",
+        solution: `const int buzzerPin = 8;\n\nvoid setup() {\n  pinMode(buzzerPin, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(buzzerPin, HIGH);\n  delay(1000);\n  digitalWrite(buzzerPin, LOW);\n  delay(1000);\n}`
     },
     {
-        id: 5, title: "Question 5: Toggle 4 LEDs with One Button", tag: "Boolean Toggle",
-        desc: "Toggle the boolean ledState of 4 LEDs on pins {10, 11, 12, 13} whenever the button on pin 2 (INPUT_PULLUP) reads LOW. Include a 250ms debounce delay.",
-        solution: `const int leds[] = {10, 11, 12, 13};\nconst int btnPin = 2;\nbool ledState = false;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);\n  pinMode(btnPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    ledState = !ledState;\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], ledState);\n    delay(250);\n  }\n}`
+        roman: "v", title: "Exercise v: Sync LED and Buzzer", tag: "LED & Buzzer",
+        desc: "Write a program to interface LED and Buzzer with Arduino board, so that buzzer is put on whenever LED is on and Buzzer is put off when LED is off.",
+        solution: `const int ledPin = 13;\nconst int buzzerPin = 8;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  pinMode(buzzerPin, OUTPUT);\n}\n\nvoid setLedAndBuzzer(bool state) {\n  digitalWrite(ledPin, state ? HIGH : LOW);\n  digitalWrite(buzzerPin, state ? HIGH : LOW);\n}\n\nvoid loop() {\n  setLedAndBuzzer(true);\n  delay(1000);\n  setLedAndBuzzer(false);\n  delay(1000);\n}`
     },
     {
-        id: 6, title: "Question 6: Dual Analog & Digital Sensor Monitor", tag: "Serial & I/O",
-        desc: "Read an analog sensor on A0 and a digital sensor on pin 2 (INPUT). Start Serial at 9600 baud and print both values every 500ms in the format: \"Analog: <val> | Digital: <val>\".",
-        solution: `const int analogPin = A0;\nconst int digitalPin = 2;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(digitalPin, INPUT);\n}\n\nvoid loop() {\n  int analogVal = analogRead(analogPin);\n  int digitalVal = digitalRead(digitalPin);\n  Serial.print("Analog: ");\n  Serial.print(analogVal);\n  Serial.print(" | Digital: ");\n  Serial.println(digitalVal);\n  delay(500);\n}`
+        roman: "vi", title: "Exercise vi: Button Controlled LED", tag: "Push Button",
+        desc: "Write a program to interface Button and LED, so that LED blinks/glow when button is pressed.",
+        solution: `const int btnPin = 2;\nconst int ledPin = 13;\n\nvoid setup() {\n  pinMode(btnPin, INPUT_PULLUP);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    digitalWrite(ledPin, HIGH);\n    delay(200);\n    digitalWrite(ledPin, LOW);\n    delay(200);\n  } else {\n    digitalWrite(ledPin, LOW);\n  }\n}`
     },
     {
-        id: 7, title: "Question 7: 16x2 LCD Button Press Counter", tag: "LCD Counter",
-        desc: "Using LiquidCrystal lcd(12, 11, 5, 4, 3, 2) and a button on pin 7 (INPUT_PULLUP), display \"Count: 0\" initially. Each press increments count, sets cursor to (7, 0), prints count, and waits 250ms.",
-        solution: `#include <LiquidCrystal.h>\n\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\nconst int btnPin = 7;\nint count = 0;\n\nvoid setup() {\n  lcd.begin(16, 2);\n  pinMode(btnPin, INPUT_PULLUP);\n  lcd.print("Count: 0");\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    count++;\n    lcd.setCursor(7, 0);\n    lcd.print(count);\n    lcd.print("   ");\n    delay(250);\n  }\n}`
+        roman: "vii", title: "Exercise vii: Button, Buzzer (100ms) & Toggle LED", tag: "Button, Buzzer & LED",
+        desc: "Write a program to interface Button, buzzer and LED, whenever the button is pressed the buzzer gives beep for 100ms and LED status is toggled.",
+        solution: `const int btnPin = 2;\nconst int buzzerPin = 8;\nconst int ledPin = 13;\nbool ledState = false;\n\nvoid setup() {\n  pinMode(btnPin, INPUT_PULLUP);\n  pinMode(buzzerPin, OUTPUT);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    digitalWrite(buzzerPin, HIGH);\n    delay(100);\n    digitalWrite(buzzerPin, LOW);\n    ledState = !ledState;\n    digitalWrite(ledPin, ledState ? HIGH : LOW);\n    delay(250);\n  }\n}`
     },
     {
-        id: 8, title: "Question 8: LDR Automatic Streetlight (PWM)", tag: "LDR Threshold",
-        desc: "Read an LDR on pin A0. If lightVal is less than threshold (500), turn ON an LED on pin 9 using analogWrite(ledPin, 255); otherwise set analogWrite(ledPin, 0). Add delay(200).",
-        solution: `const int ldrPin = A0;\nconst int ledPin = 9;\nconst int threshold = 500;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int lightVal = analogRead(ldrPin);\n  if (lightVal < threshold) {\n    analogWrite(ledPin, 255);\n  } else {\n    analogWrite(ledPin, 0);\n  }\n  delay(200);\n}`
+        roman: "viii", title: "Exercise viii: Sequential LED Increment/Decrement", tag: "Up/Down Buttons",
+        desc: "Write a program to interface LEDs at pins 10,11,12,13 and buttons at pins 7,8. When first time button at pin 7(increment button) is pressed first LED at pin 10 is switched on, when second time button is pressed the next LED at 11 is switched on. Similarly, when the button at pin 8 (decrement button) is pressed the LEDs are switched off sequentially.",
+        solution: `const int leds[] = {10, 11, 12, 13};\nconst int incPin = 7;\nconst int decPin = 8;\nint activeCount = 0;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);\n  pinMode(incPin, INPUT_PULLUP);\n  pinMode(decPin, INPUT_PULLUP);\n}\n\nvoid updateLeds() {\n  for (int i = 0; i < 4; i++) digitalWrite(leds[i], i < activeCount ? HIGH : LOW);\n}\n\nvoid loop() {\n  if (digitalRead(incPin) == LOW && activeCount < 4) {\n    activeCount++;\n    updateLeds();\n    delay(250);\n  }\n  if (digitalRead(decPin) == LOW && activeCount > 0) {\n    activeCount--;\n    updateLeds();\n    delay(250);\n  }\n}`
     },
     {
-        id: 9, title: "Question 9: Potentiometer DC Motor Speed Control", tag: "ADC & PWM",
-        desc: "Read a potentiometer from A0 (0–1023), scale it down to 0–255 by dividing by 4, and write the PWM speed value to motorPin (pin 9).",
-        solution: `const int potPin = A0;\nconst int motorPin = 9;\n\nvoid setup() {\n  pinMode(motorPin, OUTPUT);\n}\n\nvoid loop() {\n  int speedVal = analogRead(potPin) / 4;\n  analogWrite(motorPin, speedVal);\n}`
+        roman: "ix", title: "Exercise ix: Four LED Glow Patterns via Button", tag: "4 Patterns & Button",
+        desc: "Write a program to interface LEDs at pins 10,11,12,13 and button at pins 7. The press of button changes the pattern of LED glow. (considering four patterns of LED glow)",
+        solution: `const int leds[] = {10, 11, 12, 13};\nconst int btnPin = 7;\nint pattern = 0;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);\n  pinMode(btnPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    pattern = (pattern + 1) % 4;\n    delay(250);\n  }\n  for (int i = 0; i < 4; i++) {\n    if (pattern == 0) digitalWrite(leds[i], HIGH);\n    else if (pattern == 1) digitalWrite(leds[i], i % 2 == 0 ? HIGH : LOW);\n    else if (pattern == 2) digitalWrite(leds[i], i % 2 == 1 ? HIGH : LOW);\n    else digitalWrite(leds[i], LOW);\n  }\n}`
     },
     {
-        id: 10, title: "Question 10: Servo Motor Gate Toggle", tag: "Servo Control",
-        desc: "Include <Servo.h>, attach myServo to pin 9, and configure btnPin (pin 7) as INPUT_PULLUP. Start at 0 degrees. Each button press toggles angle between 0 and 90 degrees with delay(300).",
-        solution: `#include <Servo.h>\n\nServo myServo;\nconst int btnPin = 7;\nint angle = 0;\n\nvoid setup() {\n  myServo.attach(9);\n  pinMode(btnPin, INPUT_PULLUP);\n  myServo.write(angle);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    angle = (angle == 0) ? 90 : 0;\n    myServo.write(angle);\n    delay(300);\n  }\n}`
+        roman: "x", title: "Exercise x: LDR Readings on Serial Monitor (2s)", tag: "LDR & Serial",
+        desc: "Write a program to interface Light Dependent Resistor (LDR) and display the values read on the Serial monitor after delay of 2 seconds each.",
+        solution: `const int ldrPin = A0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int ldrVal = analogRead(ldrPin);\n  Serial.println(ldrVal);\n  delay(2000);\n}`
     },
     {
-        id: 11, title: "Question 11: MQ-2 Gas Leakage Alarm", tag: "Gas Sensor & Buzzer",
-        desc: "Read the MQ-2 gas sensor on A0, print the reading to Serial (9600 baud), and activate buzzerPin (pin 8) HIGH if gasVal > threshold (400), else LOW. Include delay(200).",
-        solution: `const int mq2Pin = A0;\nconst int buzzerPin = 8;\nconst int threshold = 400;\n\nvoid setup() {\n  pinMode(buzzerPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int gasVal = analogRead(mq2Pin);\n  Serial.println(gasVal);\n  if (gasVal > threshold) {\n    digitalWrite(buzzerPin, HIGH);\n  } else {\n    digitalWrite(buzzerPin, LOW);\n  }\n  delay(200);\n}`
+        roman: "xi", title: "Exercise xi: Dark/Light LED Control with LDR", tag: "LDR Threshold",
+        desc: "Write a program to interface Light Dependent Resistor (LDR) and LED with Arduino board. Whenever there is sufficient light falls on LDR the LED is off and when there is dark around LDR the LED is put on.",
+        solution: `const int ldrPin = A0;\nconst int ledPin = 13;\nconst int threshold = 500;\n\nvoid setup() {\n  pinMode(ldrPin, INPUT);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  int val = analogRead(ldrPin);\n  if (val < threshold) {\n    digitalWrite(ledPin, HIGH);\n  } else {\n    digitalWrite(ledPin, LOW);\n  }\n  delay(200);\n}`
     },
     {
-        id: 12, title: "Question 12: PIR Motion Sensor Security Light", tag: "PIR Motion",
-        desc: "Read a PIR sensor on pin 2 (INPUT). When motion is detected (HIGH), turn LED on pin 13 HIGH for 5000ms (5 seconds), then turn it LOW.",
-        solution: `const int pirPin = 2;\nconst int ledPin = 13;\n\nvoid setup() {\n  pinMode(pirPin, INPUT);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(pirPin) == HIGH) {\n    digitalWrite(ledPin, HIGH);\n    delay(5000);\n    digitalWrite(ledPin, LOW);\n  }\n}`
+        roman: "xii", title: "Exercise xii: LED Fading on Two PWM Pins", tag: "Dual PWM Fade",
+        desc: "Write a program to interface LEDs at any two PWM pins and exhibit LED fading.",
+        solution: `const int led1 = 9;\nconst int led2 = 10;\n\nvoid setup() {\n  pinMode(led1, OUTPUT);\n  pinMode(led2, OUTPUT);\n}\n\nvoid loop() {\n  for (int duty = 0; duty <= 255; duty += 5) {\n    analogWrite(led1, duty);\n    analogWrite(led2, 255 - duty);\n    delay(20);\n  }\n  for (int duty = 255; duty >= 0; duty -= 5) {\n    analogWrite(led1, duty);\n    analogWrite(led2, 255 - duty);\n    delay(20);\n  }\n}`
     },
     {
-        id: 13, title: "Question 13: Serial Command-Triggered Sensor Read", tag: "Serial Rx",
-        desc: "Start Serial at 9600 baud. In loop(), check if Serial.available() > 0, read a character command, and if it equals 'R', print analogRead(A0) to Serial.",
-        solution: `const int sensorPin = A0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    char cmd = Serial.read();\n    if (cmd == 'R') {\n      Serial.println(analogRead(sensorPin));\n    }\n  }\n}`
+        roman: "xiii", title: "Exercise xiii: Smart Street Light (PWM + LDR)", tag: "Smart Street Light",
+        desc: "Write a program to interface LED at PWM pin and LDR, in such a way that when the light intensity falling on LDR rises the LED glow should be reduced and after a threshold value the LED should be put off. (representing smart street light concept)",
+        solution: `const int ldrPin = A0;\nconst int ledPin = 9;\nconst int threshold = 800;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  int lightVal = analogRead(ldrPin);\n  if (lightVal >= threshold) {\n    analogWrite(ledPin, 0);\n  } else {\n    int brightness = map(lightVal, 0, threshold, 255, 0);\n    analogWrite(ledPin, brightness);\n  }\n  delay(100);\n}`
     },
     {
-        id: 14, title: "Question 14: Continuous Analog Sensor Logging", tag: "Serial Telemetry",
-        desc: "Initialize Serial at 9600 baud and continuously print the analog value from pin A0 every 500 milliseconds.",
-        solution: `const int sensorPin = A0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int val = analogRead(sensorPin);\n  Serial.println(val);\n  delay(500);\n}`
+        roman: "xiv", title: "Exercise xiv: Button-Triggered Dual PWM Fading", tag: "Button & PWM Fade",
+        desc: "Write a program to interface LEDs at any two PWM pins and button, to exhibit LED fading at the click of button",
+        solution: `const int led1 = 9;\nconst int led2 = 10;\nconst int btnPin = 2;\n\nvoid setup() {\n  pinMode(led1, OUTPUT);\n  pinMode(led2, OUTPUT);\n  pinMode(btnPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    for (int i = 0; i <= 255; i += 5) {\n      analogWrite(led1, i);\n      analogWrite(led2, i);\n      delay(15);\n    }\n    for (int i = 255; i >= 0; i -= 5) {\n      analogWrite(led1, i);\n      analogWrite(led2, i);\n      delay(15);\n    }\n  }\n}`
     },
     {
-        id: 15, title: "Question 15: LDR Light Detection with Serial Status", tag: "LDR & Serial",
-        desc: "Read LDR on A0. If val > threshold (500), turn LED on pin 13 HIGH and print \"Light detected | LED: ON\"; otherwise turn LED LOW and print \"No light | LED: OFF\". Delay 300ms.",
-        solution: `const int ldrPin = A0;\nconst int ledPin = 13;\nconst int threshold = 500;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int val = analogRead(ldrPin);\n  if (val > threshold) {\n    digitalWrite(ledPin, HIGH);\n    Serial.println("Light detected | LED: ON");\n  } else {\n    digitalWrite(ledPin, LOW);\n    Serial.println("No light | LED: OFF");\n  }\n  delay(300);\n}`
+        roman: "xv", title: "Exercise xv: Analog Pollution Sensor on Serial", tag: "Analog Sensor",
+        desc: "Write a program to interface any analog (pollution) sensor and display the values read on Serial monitor.",
+        solution: `const int pollutionPin = A0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int level = analogRead(pollutionPin);\n  Serial.print("Pollution Level: ");\n  Serial.println(level);\n  delay(1000);\n}`
     },
     {
-        id: 16, title: "Question 16: Print Numbers 0 to 10 Using While Loop", tag: "While Loop",
-        desc: "Inside setup(), initialize Serial at 9600 baud and use a while loop to print numbers from 0 to 10 (inclusive). Leave loop() empty.",
-        solution: `void setup() {\n  Serial.begin(9600);\n  int i = 0;\n  while (i <= 10) {\n    Serial.println(i);\n    i++;\n  }\n}\n\nvoid loop() {}`
+        roman: "xvi", title: "Exercise xvi: Display 'Hello world' on LCD", tag: "LCD Display",
+        desc: "Write a program to interface LCD with Arduino board and display ‘Hello world’ on it .",
+        solution: `#include <LiquidCrystal.h>\n\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\n\nvoid setup() {\n  lcd.begin(16, 2);\n  lcd.print("Hello world");\n}\n\nvoid loop() {}`
     },
     {
-        id: 17, title: "Question 17: Standard LED Blink on Pin 13", tag: "Digital Blink",
-        desc: "Configure pin 13 as OUTPUT and blink the LED ON for 1000ms and OFF for 1000ms continuously.",
-        solution: `const int ledPin = 13;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(ledPin, HIGH);\n  delay(1000);\n  digitalWrite(ledPin, LOW);\n  delay(1000);\n}`
+        roman: "xvii", title: "Exercise xvii: Keypad Input on Serial Monitor", tag: "Keypad & Serial",
+        desc: "Write a program to interface keypad with Arduino board and display the key pressed on Serial monitor.",
+        solution: `#include <Keypad.h>\n\nconst byte ROWS = 4;\nconst byte COLS = 4;\nchar keys[ROWS][COLS] = {\n  {'1','2','3','A'},\n  {'4','5','6','B'},\n  {'7','8','9','C'},\n  {'*','0','#','D'}\n};\nbyte rowPins[ROWS] = {9, 8, 7, 6};\nbyte colPins[COLS] = {5, 4, 3, 2};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (key) {\n    Serial.println(key);\n  }\n}`
     },
     {
-        id: 18, title: "Question 18: Smooth LED Fading with For Loops", tag: "PWM Fade",
-        desc: "Fade an LED on PWM pin 9 from 0 to 255 and back down from 255 to 0 using two for loops with analogWrite() and delay(10) per step.",
-        solution: `const int ledPin = 9;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i <= 255; i++) {\n    analogWrite(ledPin, i);\n    delay(10);\n  }\n  for (int i = 255; i >= 0; i--) {\n    analogWrite(ledPin, i);\n    delay(10);\n  }\n}`
+        roman: "xviii", title: "Exercise xviii: Display Keypad Key on LCD", tag: "Keypad & LCD",
+        desc: "Write a program to interface LCD and keypad with Arduino board and display the key pressed from keypad on LCD.",
+        solution: `#include <LiquidCrystal.h>\n#include <Keypad.h>\n\nLiquidCrystal lcd(12, 11, A0, A1, A2, A3);\nconst byte ROWS = 4;\nconst byte COLS = 4;\nchar keys[ROWS][COLS] = {\n  {'1','2','3','A'},\n  {'4','5','6','B'},\n  {'7','8','9','C'},\n  {'*','0','#','D'}\n};\nbyte rowPins[ROWS] = {9, 8, 7, 6};\nbyte colPins[COLS] = {5, 4, 3, 2};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\n\nvoid setup() {\n  lcd.begin(16, 2);\n  lcd.print("Key:");\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (key) {\n    lcd.setCursor(5, 0);\n    lcd.print(key);\n  }\n}`
     },
     {
-        id: 19, title: "Question 19: Momentary Push Button LED Control", tag: "Button & LED",
-        desc: "Configure btnPin (pin 2) as INPUT_PULLUP and ledPin (pin 13) as OUTPUT. Turn the LED HIGH while the button is pressed (LOW), otherwise keep it LOW.",
-        solution: `const int btnPin = 2;\nconst int ledPin = 13;\n\nvoid setup() {\n  pinMode(btnPin, INPUT_PULLUP);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    digitalWrite(ledPin, HIGH);\n  } else {\n    digitalWrite(ledPin, LOW);\n  }\n}`
+        roman: "xix", title: "Exercise xix: 4x4 Keypad & LCD Basic Calculator", tag: "4x4 Calculator",
+        desc: "Write a program to interface LCD and keypad (4 X 4) , to exhibit the functionality of a basic calculator.",
+        solution: `#include <LiquidCrystal.h>\n#include <Keypad.h>\n\nLiquidCrystal lcd(12, 11, A0, A1, A2, A3);\nconst byte ROWS = 4, COLS = 4;\nchar keys[ROWS][COLS] = {\n  {'1','2','3','+'},\n  {'4','5','6','-'},\n  {'7','8','9','*'},\n  {'C','0','=','/'}\n};\nbyte rowPins[ROWS] = {9, 8, 7, 6};\nbyte colPins[COLS] = {5, 4, 3, 2};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\nlong num1 = 0, num2 = 0;\nchar op = 0;\nbool secondNum = false;\n\nvoid setup() {\n  lcd.begin(16, 2);\n  lcd.print("Calculator");\n}\n\nvoid loop() {\n  char k = keypad.getKey();\n  if (!k) return;\n  if (k >= '0' && k <= '9') {\n    if (!secondNum) num1 = num1 * 10 + (k - '0');\n    else num2 = num2 * 10 + (k - '0');\n    lcd.setCursor(0, 1);\n    lcd.print(k);\n  } else if (k == '+' || k == '-' || k == '*' || k == '/') {\n    op = k;\n    secondNum = true;\n  } else if (k == '=') {\n    long res = (op == '+') ? num1 + num2 : (op == '-') ? num1 - num2 : (op == '*') ? num1 * num2 : (num2 != 0 ? num1 / num2 : 0);\n    lcd.clear();\n    lcd.print("Ans: ");\n    lcd.print(res);\n    num1 = 0; num2 = 0; op = 0; secondNum = false;\n  } else if (k == 'C') {\n    lcd.clear();\n    num1 = 0; num2 = 0; op = 0; secondNum = false;\n  }\n}`
     },
     {
-        id: 20, title: "Question 20: Timed LED & Buzzer Alert Cycle", tag: "LED & Buzzer",
-        desc: "Configure ledPin (13) and buzzerPin (8) as OUTPUT. In loop(), wait 3000ms, turn both HIGH for 2000ms, then turn both LOW.",
-        solution: `const int ledPin = 13;\nconst int buzzerPin = 8;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  pinMode(buzzerPin, OUTPUT);\n}\n\nvoid loop() {\n  delay(3000);\n  digitalWrite(ledPin, HIGH);\n  digitalWrite(buzzerPin, HIGH);\n  delay(2000);\n  digitalWrite(ledPin, LOW);\n  digitalWrite(buzzerPin, LOW);\n}`
+        roman: "xx", title: "Exercise xx: Password Security Lock System", tag: "Security Lock",
+        desc: "Write a program using LCD, LEDs, Buzzer and keypad to simulate a password based security lock system. User enters 4-digit password and if the password is correct buzzer and Green LED is put on. But if the password is incorrect Red LED is put on. After three incorrect attempts Red LED along with buzzer blinks continuously.",
+        solution: `#include <LiquidCrystal.h>\n#include <Keypad.h>\n\nLiquidCrystal lcd(12, 11, A0, A1, A2, A3);\nconst byte ROWS = 4, COLS = 4;\nchar keys[ROWS][COLS] = {\n  {'1','2','3','A'},\n  {'4','5','6','B'},\n  {'7','8','9','C'},\n  {'*','0','#','D'}\n};\nbyte rowPins[ROWS] = {9, 8, 7, 6};\nbyte colPins[COLS] = {5, 4, 3, 2};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\nconst int greenLed = 10, redLed = 13, buzzer = A4;\nconst char pinCode[] = "1234";\nchar entered[5];\nint idxPos = 0, wrongTries = 0;\n\nvoid setup() {\n  lcd.begin(16, 2);\n  pinMode(greenLed, OUTPUT);\n  pinMode(redLed, OUTPUT);\n  pinMode(buzzer, OUTPUT);\n  lcd.print("Enter PIN:");\n}\n\nvoid loop() {\n  if (wrongTries >= 3) {\n    digitalWrite(redLed, HIGH);\n    digitalWrite(buzzer, HIGH);\n    delay(300);\n    digitalWrite(redLed, LOW);\n    digitalWrite(buzzer, LOW);\n    delay(300);\n    return;\n  }\n  char k = keypad.getKey();\n  if (k) {\n    entered[idxPos++] = k;\n    lcd.setCursor(idxPos - 1, 1);\n    lcd.print('*');\n    if (idxPos == 4) {\n      entered[4] = '\\0';\n      if (strcmp(entered, pinCode) == 0) {\n        digitalWrite(greenLed, HIGH);\n        digitalWrite(buzzer, HIGH);\n        lcd.clear();\n        lcd.print("Access Granted");\n      } else {\n        wrongTries++;\n        digitalWrite(redLed, HIGH);\n        lcd.clear();\n        lcd.print("Wrong PIN");\n        delay(1000);\n        digitalWrite(redLed, LOW);\n      }\n      idxPos = 0;\n    }\n  }\n}`
+    },
+    {
+        roman: "xxi", title: "Exercise xxi: LCD & DHT11 Sensor Display", tag: "LCD & DHT11",
+        desc: "Write a program to interface LCD and DHT11, displaying the value read from sensor DHT on LCD.",
+        solution: `#include <LiquidCrystal.h>\n#include <DHT.h>\n\n#define DHTPIN 2\n#define DHTTYPE DHT11\nDHT dht(DHTPIN, DHTTYPE);\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\n\nvoid setup() {\n  lcd.begin(16, 2);\n  dht.begin();\n}\n\nvoid loop() {\n  float t = dht.readTemperature();\n  float h = dht.readHumidity();\n  lcd.setCursor(0, 0);\n  lcd.print("Temp: ");\n  lcd.print(t);\n  lcd.print("C ");\n  lcd.setCursor(0, 1);\n  lcd.print("Hum: ");\n  lcd.print(h);\n  lcd.print("% ");\n  delay(2000);\n}`
+    },
+    {
+        roman: "xxii", title: "Exercise xxii: Temperature Sensor & DC Motor Fan", tag: "DHT11 & DC Motor",
+        desc: "Write a program to interface DHT11 or any other temperature sensor, DC Motor, to exhibit a real life situation that whenever temperature rises above a threshold value the DC motor (representing fan) starts and when temperature falls below a value, the motor stops.",
+        solution: `#include <DHT.h>\n\n#define DHTPIN 2\n#define DHTTYPE DHT11\nDHT dht(DHTPIN, DHTTYPE);\nconst int motorPin = 9;\nconst float threshold = 30.0;\n\nvoid setup() {\n  dht.begin();\n  pinMode(motorPin, OUTPUT);\n}\n\nvoid loop() {\n  float temp = dht.readTemperature();\n  if (temp > threshold) {\n    digitalWrite(motorPin, HIGH);\n  } else if (temp < threshold) {\n    digitalWrite(motorPin, LOW);\n  }\n  delay(1000);\n}`
+    },
+    {
+        roman: "xxiii", title: "Exercise xxiii: LCD & Bluetooth Mobile Data", tag: "LCD & Bluetooth",
+        desc: "Write a program to interface LCD and Bluetooth module, to exhibit the values received from mobile handset via Bluetooth on LCD.",
+        solution: `#include <LiquidCrystal.h>\n\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\nString msg = "";\n\nvoid setup() {\n  lcd.begin(16, 2);\n  Serial.begin(9600);\n  lcd.print("BT Ready:");\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    msg = Serial.readStringUntil('\\n');\n    lcd.setCursor(0, 1);\n    lcd.print("                ");\n    lcd.setCursor(0, 1);\n    lcd.print(msg);\n  }\n}`
+    },
+    {
+        roman: "xxiv", title: "Exercise xxiv: LED Control via Bluetooth ('1' / '0')", tag: "LED & Bluetooth",
+        desc: "Write a program to interface LED and Bluetooth module, to switch on the LED if 1 is passed through Bluetooth and switch off the LED if 0 is send.",
+        solution: `const int ledPin = 13;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    char cmd = Serial.read();\n    if (cmd == '1') {\n      digitalWrite(ledPin, HIGH);\n    } else if (cmd == '0') {\n      digitalWrite(ledPin, LOW);\n    }\n  }\n}`
+    },
+    {
+        roman: "xxv", title: "Exercise xxv: Relay & AC Load Control via Bluetooth", tag: "Relay & Bluetooth",
+        desc: "Write a program to interface Relay and Bluetooth module to switch on AC load (5W LED bulb, table lamp, etc) connected to relay if 1 is passed through Bluetooth and switch off the AC Load if 0 is send.",
+        solution: `const int relayPin = 7;\n\nvoid setup() {\n  pinMode(relayPin, OUTPUT);\n  digitalWrite(relayPin, LOW);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    char cmd = Serial.read();\n    if (cmd == '1') {\n      digitalWrite(relayPin, HIGH);\n    } else if (cmd == '0') {\n      digitalWrite(relayPin, LOW);\n    }\n  }\n}`
     }
 ];
 
@@ -415,7 +442,7 @@ function renderGrid() {
     questions.forEach((q, i) => {
         const b = document.createElement("button");
         b.className = "q-btn" + (i === idx ? " active" : "") + (solved.has(i) ? " solved" : "");
-        b.textContent = q.id;
+        b.textContent = q.roman;
         b.onclick = () => selectQ(i);
         grid.appendChild(b);
     });
@@ -469,7 +496,7 @@ function verifyCode() {
         solved.add(idx);
         document.getElementById("score-pill").textContent = `Solved: ${solved.size} / ${questions.length}`;
         renderGrid();
-        setStatus("pass", `✔ Question ${questions[idx].id} Passed! Code verified successfully.`);
+        setStatus("pass", `✔ Exercise (${questions[idx].roman}) Passed! Code verified successfully.`);
     } else {
         setStatus("fail", `✖ Logic incomplete (${Math.round(ratio * 100)}% matched). Check required pins, conditions, or functions.`);
     }
