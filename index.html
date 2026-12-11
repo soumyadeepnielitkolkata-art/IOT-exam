@@ -9,71 +9,71 @@
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        html, body {
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
             margin: 0;
-            padding: 0;
-            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
             min-height: 100vh;
-            background-color: #f1f5f9;
-            color: #0f172a;
         }
         .app-container {
             width: 100%;
-            min-height: 100vh;
-            background: #ffffff;
+            max-width: 1050px;
+            background: #1e293b;
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
             display: flex;
             flex-direction: column;
+            overflow: hidden;
         }
         header {
-            background: #ffffff;
-            padding: 16px 28px;
-            border-bottom: 1px solid #e2e8f0;
+            background: #020617;
+            padding: 18px 25px;
+            border-bottom: 1px solid #334155;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
         }
         header h1 {
             margin: 0;
             font-size: 1.35rem;
-            color: #0f172a;
+            color: #38bdf8;
         }
         .score-badge {
-            background: #dcfce7;
-            color: #166534;
-            border: 1px solid #86efac;
-            padding: 6px 16px;
-            border-radius: 999px;
-            font-weight: 700;
+            background: #0f766e;
+            color: #ccfbf1;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
             font-size: 0.9rem;
         }
         .main-layout {
-            flex: 1;
             display: grid;
-            grid-template-columns: 260px 1fr;
-            min-height: calc(100vh - 66px);
+            grid-template-columns: 240px 1fr;
+            min-height: 560px;
         }
         @media (max-width: 768px) {
             .main-layout {
                 grid-template-columns: 1fr;
             }
-            .sidebar {
-                border-right: none;
-                border-bottom: 1px solid #e2e8f0;
-            }
         }
         .sidebar {
-            background: #f8fafc;
-            border-right: 1px solid #e2e8f0;
-            padding: 18px;
+            background: #0f172a;
+            border-right: 1px solid #334155;
+            padding: 15px;
+            overflow-y: auto;
+            max-height: 620px;
         }
         .sidebar-title {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #475569;
-            margin-bottom: 12px;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            margin-bottom: 10px;
             font-weight: 700;
         }
         .q-grid {
@@ -82,9 +82,9 @@
             gap: 8px;
         }
         .q-btn {
-            background: #ffffff;
-            color: #334155;
-            border: 1px solid #cbd5e1;
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #334155;
             padding: 10px 0;
             border-radius: 6px;
             font-weight: 600;
@@ -92,101 +92,83 @@
             transition: all 0.15s;
         }
         .q-btn:hover {
-            border-color: #2563eb;
-            color: #1d4ed8;
-            background: #eff6ff;
+            border-color: #38bdf8;
+            color: #fff;
         }
         .q-btn.active {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #ffffff;
+            background: #0284c7;
+            border-color: #38bdf8;
+            color: #fff;
         }
         .q-btn.solved {
-            background: #16a34a;
-            border-color: #16a34a;
-            color: #ffffff;
+            background: #065f46;
+            border-color: #10b981;
+            color: #ecfdf5;
         }
         .workspace {
-            padding: 24px 32px;
+            padding: 25px;
             display: flex;
             flex-direction: column;
-            background: #ffffff;
         }
         .problem-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .problem-header h2 {
             margin: 0;
-            font-size: 1.25rem;
-            color: #0f172a;
+            font-size: 1.2rem;
+            color: #f8fafc;
         }
         .tag {
-            background: #eff6ff;
-            color: #1d4ed8;
-            border: 1px solid #bfdbfe;
-            padding: 4px 12px;
-            border-radius: 999px;
+            background: #334155;
+            color: #38bdf8;
+            padding: 4px 10px;
+            border-radius: 4px;
             font-size: 0.8rem;
             font-weight: 600;
         }
         .problem-prompt {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-left: 4px solid #2563eb;
-            padding: 14px 18px;
-            border-radius: 6px;
-            color: #1e293b;
-            font-size: 0.98rem;
-            line-height: 1.55;
-            margin-bottom: 18px;
+            background: #0f172a;
+            border-left: 4px solid #38bdf8;
+            padding: 12px 16px;
+            border-radius: 4px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
         }
         .answer-label {
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 600;
-            color: #334155;
-            margin-bottom: 8px;
+            color: #94a3b8;
+            margin-bottom: 6px;
             display: flex;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .no-paste-pill {
-            color: #b91c1c;
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            padding: 2px 10px;
-            border-radius: 999px;
-            font-size: 0.8rem;
         }
         textarea#code-editor {
-            flex: 1;
             width: 100%;
-            min-height: 300px;
-            background: #ffffff;
-            color: #0f172a;
-            border: 1px solid #94a3b8;
+            height: 270px;
+            background: #020617;
+            color: #a5f3fc;
+            border: 1px solid #475569;
             border-radius: 8px;
-            padding: 16px;
+            padding: 14px;
             font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 1rem;
-            line-height: 1.5;
+            font-size: 0.95rem;
+            line-height: 1.45;
             resize: vertical;
         }
         textarea#code-editor:focus {
             outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            border-color: #38bdf8;
         }
         .toolbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 16px;
+            margin-top: 15px;
             flex-wrap: wrap;
             gap: 10px;
         }
@@ -197,66 +179,50 @@
         }
         button.action-btn {
             padding: 9px 16px;
-            border: 1px solid transparent;
+            border: none;
             border-radius: 6px;
             font-weight: 600;
             font-size: 0.9rem;
             cursor: pointer;
-            transition: all 0.15s;
+            transition: opacity 0.2s;
+        }
+        button.action-btn:hover {
+            opacity: 0.9;
         }
         .btn-verify {
-            background: #16a34a;
-            color: #ffffff;
-        }
-        .btn-verify:hover {
-            background: #15803d;
+            background: #10b981;
+            color: #022c22;
         }
         .btn-solution {
-            background: #f1f5f9;
-            color: #0f172a;
-            border-color: #cbd5e1;
-        }
-        .btn-solution:hover {
-            background: #e2e8f0;
+            background: #334155;
+            color: #f1f5f9;
         }
         .btn-reset {
-            background: #ffffff;
-            color: #334155;
-            border-color: #cbd5e1;
-        }
-        .btn-reset:hover {
-            background: #f8fafc;
+            background: #475569;
+            color: #f8fafc;
         }
         .btn-nav {
-            background: #2563eb;
-            color: #ffffff;
-        }
-        .btn-nav:hover {
-            background: #1d4ed8;
+            background: #0284c7;
+            color: #fff;
         }
         .console-box {
-            margin-top: 16px;
-            padding: 12px 16px;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
+            margin-top: 15px;
+            padding: 12px 15px;
+            background: #020617;
             border-radius: 6px;
-            border-left-width: 4px;
+            border-left: 4px solid #64748b;
             font-family: 'Consolas', monospace;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             white-space: pre-wrap;
             display: none;
         }
         .console-box.pass {
-            background: #f0fdf4;
-            border-color: #bbf7d0;
-            border-left-color: #16a34a;
-            color: #166534;
+            border-left-color: #10b981;
+            color: #34d399;
         }
         .console-box.fail {
-            background: #fef2f2;
-            border-color: #fecaca;
-            border-left-color: #dc2626;
-            color: #991b1b;
+            border-left-color: #ef4444;
+            color: #f87171;
         }
     </style>
 </head>
@@ -284,7 +250,7 @@
 
             <div class="answer-label">
                 <span>Answer Section (Type code manually)</span>
-                <span class="no-paste-pill">Copy / Paste Disabled</span>
+                <span>Copy / Paste Disabled</span>
             </div>
             <textarea id="code-editor" spellcheck="false" placeholder="Type your Arduino C++ answer here..."></textarea>
 
@@ -313,7 +279,7 @@ const questions = [
         tag: "Arrays & Button",
         desc: "Control 4 LEDs on pins {10, 11, 12, 13} using a push button on pin 7 (INPUT_PULLUP). Each press cycles pattern (0 to 3) using modulo (% 4) with 250ms debounce: Pattern 0 = All ON; Pattern 1 = Running chase (120ms delay); Pattern 2 = Alternating (i % 2); Pattern 3 = All OFF.",
         solution: `const int leds[] = {10, 11, 12, 13};\nconst int btnPin = 7;\nint pattern = 0;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);\n  pinMode(btnPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    pattern = (pattern + 1) % 4;\n    delay(250);\n  }\n  if (pattern == 0) {\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], HIGH);\n  } else if (pattern == 1) {\n    for (int i = 0; i < 4; i++) {\n      digitalWrite(leds[i], HIGH);\n      delay(120);\n      digitalWrite(leds[i], LOW);\n    }\n  } else if (pattern == 2) {\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], i % 2);\n  } else {\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], LOW);\n  }\n}`,
-        checks: ["INPUT_PULLUP", "%4", "digitalWrite", "120", "i%2"]
+        checks: ["INPUT_PULLUP", "%4", "analogWrite|digitalWrite", "120", "i%2"]
     },
     {
         id: 2,
@@ -321,7 +287,7 @@ const questions = [
         tag: "PWM & Push Buttons",
         desc: "Control LED brightness (initial value 128) on PWM pin 9 using two INPUT_PULLUP buttons: pin 2 increases brightness by 15 (capped at 255 using min), and pin 3 decreases brightness by 15 (floored at 0 using max), each with delay(100). Output using analogWrite().",
         solution: `const int ledPin = 9;\nconst int incPin = 2;\nconst int decPin = 3;\nint brightness = 128;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  pinMode(incPin, INPUT_PULLUP);\n  pinMode(decPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(incPin) == LOW) {\n    brightness = min(255, brightness + 15);\n    delay(100);\n  }\n  if (digitalRead(decPin) == LOW) {\n    brightness = max(0, brightness - 15);\n    delay(100);\n  }\n  analogWrite(ledPin, brightness);\n}`,
-        checks: ["INPUT_PULLUP", "min(255", "max(0", "analogWrite("]
+        checks: ["INPUT_PULLUP", "min(255", "max(0", "analogWrite(ledPin,brightness)"]
     },
     {
         id: 3,
@@ -329,7 +295,7 @@ const questions = [
         tag: "RGB & State Machine",
         desc: "Connect an RGB LED to pins 9 (Red), 10 (Green), and 11 (Blue), and a push button to pin 2 (INPUT_PULLUP). Each button press increments state modulo 3 with delay(250), lighting Red on state 0, Green on state 1, and Blue on state 2.",
         solution: `const int redPin = 9;\nconst int greenPin = 10;\nconst int bluePin = 11;\nconst int btnPin = 2;\nint state = 0;\n\nvoid setup() {\n  pinMode(redPin, OUTPUT);\n  pinMode(greenPin, OUTPUT);\n  pinMode(bluePin, OUTPUT);\n  pinMode(btnPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    state = (state + 1) % 3;\n    delay(250);\n  }\n  digitalWrite(redPin, state == 0 ? HIGH : LOW);\n  digitalWrite(greenPin, state == 1 ? HIGH : LOW);\n  digitalWrite(bluePin, state == 2 ? HIGH : LOW);\n}`,
-        checks: ["INPUT_PULLUP", "%3", "digitalWrite("]
+        checks: ["INPUT_PULLUP", "%3", "redPin", "greenPin", "bluePin"]
     },
     {
         id: 4,
@@ -345,7 +311,7 @@ const questions = [
         tag: "Boolean State Toggle",
         desc: "Toggle the boolean ledState of 4 LEDs on pins {10, 11, 12, 13} whenever the button on pin 2 (INPUT_PULLUP) reads LOW. Include a 250ms debounce delay.",
         solution: `const int leds[] = {10, 11, 12, 13};\nconst int btnPin = 2;\nbool ledState = false;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);\n  pinMode(btnPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    ledState = !ledState;\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], ledState);\n    delay(250);\n  }\n}`,
-        checks: ["INPUT_PULLUP", "!ledState", "digitalWrite(", "delay(250)"]
+        checks: ["INPUT_PULLUP", "!ledState", "digitalWrite(leds[i],ledState)", "delay(250)"]
     },
     {
         id: 6,
@@ -353,7 +319,7 @@ const questions = [
         tag: "Serial & Sensors",
         desc: "Read an analog sensor on A0 and a digital sensor on pin 2 (INPUT). Start Serial at 9600 baud and print both values every 500ms in the format: \"Analog: <val> | Digital: <val>\".",
         solution: `const int analogPin = A0;\nconst int digitalPin = 2;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(digitalPin, INPUT);\n}\n\nvoid loop() {\n  int analogVal = analogRead(analogPin);\n  int digitalVal = digitalRead(digitalPin);\n  Serial.print("Analog: ");\n  Serial.print(analogVal);\n  Serial.print(" | Digital: ");\n  Serial.println(digitalVal);\n  delay(500);\n}`,
-        checks: ["Serial.begin(9600)", "analogRead(", "digitalRead(", "delay(500)"]
+        checks: ["Serial.begin(9600)", "analogRead(analogPin)", "digitalRead(digitalPin)", "delay(500)"]
     },
     {
         id: 7,
@@ -369,7 +335,7 @@ const questions = [
         tag: "LDR & Analog Threshold",
         desc: "Read an LDR on pin A0. If lightVal is less than threshold (500), turn ON an LED on pin 9 using analogWrite(ledPin, 255); otherwise set analogWrite(ledPin, 0). Add delay(200).",
         solution: `const int ldrPin = A0;\nconst int ledPin = 9;\nconst int threshold = 500;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int lightVal = analogRead(ldrPin);\n  if (lightVal < threshold) {\n    analogWrite(ledPin, 255);\n  } else {\n    analogWrite(ledPin, 0);\n  }\n  delay(200);\n}`,
-        checks: ["analogRead(", "<threshold", "255)", "0)"]
+        checks: ["analogRead(ldrPin)", "lightVal<threshold", "analogWrite(ledPin,255)", "analogWrite(ledPin,0)"]
     },
     {
         id: 9,
@@ -377,7 +343,7 @@ const questions = [
         tag: "ADC Scaling & PWM",
         desc: "Read a potentiometer from A0 (0–1023), scale it down to 0–255 by dividing by 4, and write the PWM speed value to motorPin (pin 9).",
         solution: `const int potPin = A0;\nconst int motorPin = 9;\n\nvoid setup() {\n  pinMode(motorPin, OUTPUT);\n}\n\nvoid loop() {\n  int speedVal = analogRead(potPin) / 4;\n  analogWrite(motorPin, speedVal);\n}`,
-        checks: ["OUTPUT)", "/4", "analogWrite("]
+        checks: ["pinMode(motorPin,OUTPUT)", "analogRead(potPin)/4", "analogWrite(motorPin"]
     },
     {
         id: 10,
@@ -385,7 +351,7 @@ const questions = [
         tag: "Servo Library",
         desc: "Include <Servo.h>, attach myServo to pin 9, and configure btnPin (pin 7) as INPUT_PULLUP. Start at 0 degrees. Each button press toggles angle between 0 and 90 degrees with delay(300).",
         solution: `#include <Servo.h>\n\nServo myServo;\nconst int btnPin = 7;\nint angle = 0;\n\nvoid setup() {\n  myServo.attach(9);\n  pinMode(btnPin, INPUT_PULLUP);\n  myServo.write(angle);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    angle = (angle == 0) ? 90 : 0;\n    myServo.write(angle);\n    delay(300);\n  }\n}`,
-        checks: ["Servo.h", ".attach(9)", "INPUT_PULLUP", ".write("]
+        checks: ["Servo.h", "myServo.attach(9)", "INPUT_PULLUP", "myServo.write"]
     },
     {
         id: 11,
@@ -393,7 +359,7 @@ const questions = [
         tag: "Gas Sensor & Buzzer",
         desc: "Read the MQ-2 gas sensor on A0, print the reading to Serial (9600 baud), and activate buzzerPin (pin 8) HIGH if gasVal > threshold (400), else LOW. Include delay(200).",
         solution: `const int mq2Pin = A0;\nconst int buzzerPin = 8;\nconst int threshold = 400;\n\nvoid setup() {\n  pinMode(buzzerPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int gasVal = analogRead(mq2Pin);\n  Serial.println(gasVal);\n  if (gasVal > threshold) {\n    digitalWrite(buzzerPin, HIGH);\n  } else {\n    digitalWrite(buzzerPin, LOW);\n  }\n  delay(200);\n}`,
-        checks: ["analogRead(", ">threshold", "HIGH)", "LOW)"]
+        checks: ["analogRead(mq2Pin)", "gasVal>threshold", "digitalWrite(buzzerPin,HIGH)", "digitalWrite(buzzerPin,LOW)"]
     },
     {
         id: 12,
@@ -401,7 +367,7 @@ const questions = [
         tag: "PIR Motion Sensor",
         desc: "Read a PIR sensor on pin 2 (INPUT). When motion is detected (HIGH), turn LED on pin 13 HIGH for 5000ms (5 seconds), then turn it LOW.",
         solution: `const int pirPin = 2;\nconst int ledPin = 13;\n\nvoid setup() {\n  pinMode(pirPin, INPUT);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(pirPin) == HIGH) {\n    digitalWrite(ledPin, HIGH);\n    delay(5000);\n    digitalWrite(ledPin, LOW);\n  }\n}`,
-        checks: ["INPUT)", "==HIGH)", "delay(5000)", "LOW)"]
+        checks: ["pinMode(pirPin,INPUT)", "digitalRead(pirPin)==HIGH", "delay(5000)", "digitalWrite(ledPin,LOW)"]
     },
     {
         id: 13,
@@ -409,7 +375,7 @@ const questions = [
         tag: "UART Serial Rx",
         desc: "Start Serial at 9600 baud. In loop(), check if Serial.available() > 0, read a character command, and if it equals 'R', print analogRead(A0) to Serial.",
         solution: `const int sensorPin = A0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    char cmd = Serial.read();\n    if (cmd == 'R') {\n      Serial.println(analogRead(sensorPin));\n    }\n  }\n}`,
-        checks: ["Serial.available()>0", "Serial.read()", "'R'", "analogRead("]
+        checks: ["Serial.available()>0", "Serial.read()", "'R'", "analogRead(sensorPin)"]
     },
     {
         id: 14,
@@ -417,7 +383,7 @@ const questions = [
         tag: "Serial Telemetry",
         desc: "Initialize Serial at 9600 baud and continuously print the analog value from pin A0 every 500 milliseconds.",
         solution: `const int sensorPin = A0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int val = analogRead(sensorPin);\n  Serial.println(val);\n  delay(500);\n}`,
-        checks: ["Serial.begin(9600)", "analogRead(", "Serial.println(", "delay(500)"]
+        checks: ["Serial.begin(9600)", "analogRead(sensorPin)", "Serial.println", "delay(500)"]
     },
     {
         id: 15,
@@ -425,7 +391,7 @@ const questions = [
         tag: "Sensors & Serial Log",
         desc: "Read LDR on A0. If val > threshold (500), turn LED on pin 13 HIGH and print \"Light detected | LED: ON\"; otherwise turn LED LOW and print \"No light | LED: OFF\". Delay 300ms.",
         solution: `const int ldrPin = A0;\nconst int ledPin = 13;\nconst int threshold = 500;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int val = analogRead(ldrPin);\n  if (val > threshold) {\n    digitalWrite(ledPin, HIGH);\n    Serial.println("Light detected | LED: ON");\n  } else {\n    digitalWrite(ledPin, LOW);\n    Serial.println("No light | LED: OFF");\n  }\n  delay(300);\n}`,
-        checks: ["analogRead(", ">threshold", "Lightdetected|LED:ON", "Nolight|LED:OFF"]
+        checks: ["analogRead(ldrPin)", "val>threshold", "Lightdetected|LED:ON", "Nolight|LED:OFF"]
     },
     {
         id: 16,
@@ -433,7 +399,7 @@ const questions = [
         tag: "Control Structures",
         desc: "Inside setup(), initialize Serial at 9600 baud and use a while loop to print numbers from 0 to 10 (inclusive). Leave loop() empty.",
         solution: `void setup() {\n  Serial.begin(9600);\n  int i = 0;\n  while (i <= 10) {\n    Serial.println(i);\n    i++;\n  }\n}\n\nvoid loop() {}`,
-        checks: ["Serial.begin(9600)", "while(", "<=10", "Serial.println("]
+        checks: ["Serial.begin(9600)", "while(i<=10)", "Serial.println(i)", "i++"]
     },
     {
         id: 17,
@@ -441,7 +407,7 @@ const questions = [
         tag: "Basic Digital Output",
         desc: "Configure pin 13 as OUTPUT and blink the LED ON for 1000ms and OFF for 1000ms continuously.",
         solution: `const int ledPin = 13;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(ledPin, HIGH);\n  delay(1000);\n  digitalWrite(ledPin, LOW);\n  delay(1000);\n}`,
-        checks: ["OUTPUT)", "HIGH)", "LOW)", "delay(1000)"]
+        checks: ["pinMode(ledPin,OUTPUT)", "digitalWrite(ledPin,HIGH)", "digitalWrite(ledPin,LOW)", "delay(1000)"]
     },
     {
         id: 18,
@@ -449,7 +415,7 @@ const questions = [
         tag: "PWM & For Loops",
         desc: "Fade an LED on PWM pin 9 from 0 to 255 and back down from 255 to 0 using two for loops with analogWrite() and delay(10) per step.",
         solution: `const int ledPin = 9;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i <= 255; i++) {\n    analogWrite(ledPin, i);\n    delay(10);\n  }\n  for (int i = 255; i >= 0; i--) {\n    analogWrite(ledPin, i);\n    delay(10);\n  }\n}`,
-        checks: ["<=255", ">=0", "analogWrite(", "delay(10)"]
+        checks: ["i<=255", "i>=0", "analogWrite(ledPin,i)", "delay(10)"]
     },
     {
         id: 19,
@@ -457,7 +423,7 @@ const questions = [
         tag: "Digital Input Pullup",
         desc: "Configure btnPin (pin 2) as INPUT_PULLUP and ledPin (pin 13) as OUTPUT. Turn the LED HIGH while the button is pressed (LOW), otherwise keep it LOW.",
         solution: `const int btnPin = 2;\nconst int ledPin = 13;\n\nvoid setup() {\n  pinMode(btnPin, INPUT_PULLUP);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    digitalWrite(ledPin, HIGH);\n  } else {\n    digitalWrite(ledPin, LOW);\n  }\n}`,
-        checks: ["INPUT_PULLUP", "==LOW)", "HIGH)", "LOW)"]
+        checks: ["INPUT_PULLUP", "digitalRead(btnPin)==LOW", "digitalWrite(ledPin,HIGH)", "digitalWrite(ledPin,LOW)"]
     },
     {
         id: 20,
@@ -465,7 +431,7 @@ const questions = [
         tag: "Multi-Actuator Timing",
         desc: "Configure ledPin (13) and buzzerPin (8) as OUTPUT. In loop(), wait 3000ms, turn both HIGH for 2000ms, then turn both LOW.",
         solution: `const int ledPin = 13;\nconst int buzzerPin = 8;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  pinMode(buzzerPin, OUTPUT);\n}\n\nvoid loop() {\n  delay(3000);\n  digitalWrite(ledPin, HIGH);\n  digitalWrite(buzzerPin, HIGH);\n  delay(2000);\n  digitalWrite(ledPin, LOW);\n  digitalWrite(buzzerPin, LOW);\n}`,
-        checks: ["OUTPUT)", "delay(3000)", "delay(2000)", "HIGH)"]
+        checks: ["pinMode(buzzerPin,OUTPUT)", "delay(3000)", "delay(2000)", "digitalWrite(buzzerPin,HIGH)"]
     }
 ];
 
@@ -538,8 +504,9 @@ function verifyCode() {
     if (!stripped.includes("voidloop()")) missing.push("Missing void loop() function.");
 
     q.checks.forEach(pattern => {
-        if (!stripped.includes(pattern)) {
-            missing.push(`Expected logic/syntax pattern not found: ${pattern}`);
+        const regex = new RegExp(pattern);
+        if (!regex.test(stripped)) {
+            missing.push(`Expected logic/syntax pattern not found: ${pattern.replace(/\\/g, '')}`);
         }
     });
 
@@ -556,7 +523,6 @@ function verifyCode() {
 function loadSolution() {
     editor.value = questions[currentIdx].solution;
     userCode[currentIdx] = questions[currentIdx].solution;
-    out.style.display = "none";
 }
 
 function clearEditor() {
