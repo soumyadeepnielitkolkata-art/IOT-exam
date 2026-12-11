@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIELIT O Level (M4-R5) IoT 20-Question Practical Coding Test</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .app-container {
+            width: 100%;
+            min-height: 100vh;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: #ffffff;
+            padding: 16px 28px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.35rem;
+            color: #0f172a;
+        }
+        .score-badge {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .main-layout {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: calc(100vh - 66px);
+        }
+        @media (max-width: 768px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+        }
+        .sidebar {
+            background: #f8fafc;
+            border-right: 1px solid #e2e8f0;
+            padding: 18px;
+        }
+        .sidebar-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #475569;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .q-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .q-btn {
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 10px 0;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .q-btn:hover {
+            border-color: #2563eb;
+            color: #1d4ed8;
+            background: #eff6ff;
+        }
+        .q-btn.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+        .q-btn.solved {
+            background: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+        .workspace {
+            padding: 24px 32px;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+        }
+        .problem-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .problem-header h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: #0f172a;
+        }
+        .tag {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .problem-prompt {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #2563eb;
+            padding: 14px 18px;
+            border-radius: 6px;
+            color: #1e293b;
+            font-size: 0.98rem;
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+        .answer-label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .no-paste-pill {
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+        textarea#code-editor {
+            flex: 1;
+            width: 100%;
+            min-height: 300px;
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #94a3b8;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 1rem;
+            line-height: 1.5;
+            resize: vertical;
+        }
+        textarea#code-editor:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        button.action-btn {
+            padding: 9px 16px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-verify {
+            background: #16a34a;
+            color: #ffffff;
+        }
+        .btn-verify:hover {
+            background: #15803d;
+        }
+        .btn-solution {
+            background: #f1f5f9;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+        .btn-solution:hover {
+            background: #e2e8f0;
+        }
+        .btn-reset {
+            background: #ffffff;
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+        .btn-reset:hover {
+            background: #f8fafc;
+        }
+        .btn-nav {
+            background: #2563eb;
+            color: #ffffff;
+        }
+        .btn-nav:hover {
+            background: #1d4ed8;
+        }
+        .console-box {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            border-left-width: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.92rem;
+            white-space: pre-wrap;
+            display: none;
+        }
+        .console-box.pass {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+            border-left-color: #16a34a;
+            color: #166534;
+        }
+        .console-box.fail {
+            background: #fef2f2;
+            border-color: #fecaca;
+            border-left-color: #dc2626;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>NIELIT O Level (M4-R5) Practical Coding Test </h1>
+        <div class="score-badge" id="score-display">Solved: 0 / 20</div>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar">
+            <div class="sidebar-title">Select Question (1–20)</div>
+            <div class="q-grid" id="question-grid"></div>
+        </aside>
+
+        <main class="workspace">
+            <div class="problem-header">
+                <h2 id="q-title">Question 1</h2>
+                <span class="tag" id="q-tag">Digital I/O & Arrays</span>
+            </div>
+
+            <div class="problem-prompt" id="q-desc"></div>
+
+            <div class="answer-label">
+                <span>Answer Section (Type code manually)</span>
+                <span class="no-paste-pill">Copy / Paste Disabled</span>
+            </div>
+            <textarea id="code-editor" spellcheck="false" placeholder="Type your Arduino C++ answer here..."></textarea>
+
+            <div class="toolbar">
+                <div class="btn-group">
+                    <button class="action-btn btn-verify" onclick="verifyCode()">▶ Verify & Submit</button>
+                    <button class="action-btn btn-solution" onclick="loadSolution()">Show Answer</button>
+                    <button class="action-btn btn-reset" onclick="clearEditor()">Clear Box</button>
+                </div>
+                <div class="btn-group">
+                    <button class="action-btn btn-nav" onclick="changeQuestion(-1)">← Prev</button>
+                    <button class="action-btn btn-nav" onclick="changeQuestion(1)">Next →</button>
+                </div>
+            </div>
+
+            <div class="console-box" id="console-output"></div>
+        </main>
+    </div>
+</div>
+
+<script>
+const questions = [
+    {
+        id: 1,
+        title: "Question 1: Multi-LED Pattern Switcher",
+        tag: "Arrays & Button",
+        desc: "Control 4 LEDs on pins {10, 11, 12, 13} using a push button on pin 7 (INPUT_PULLUP). Each press cycles pattern (0 to 3) using modulo (% 4) with 250ms debounce: Pattern 0 = All ON; Pattern 1 = Running chase (120ms delay); Pattern 2 = Alternating (i % 2); Pattern 3 = All OFF.",
+        solution: `const int leds[] = {10, 11, 12, 13};\nconst int btnPin = 7;\nint pattern = 0;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);\n  pinMode(btnPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    pattern = (pattern + 1) % 4;\n    delay(250);\n  }\n  if (pattern == 0) {\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], HIGH);\n  } else if (pattern == 1) {\n    for (int i = 0; i < 4; i++) {\n      digitalWrite(leds[i], HIGH);\n      delay(120);\n      digitalWrite(leds[i], LOW);\n    }\n  } else if (pattern == 2) {\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], i % 2);\n  } else {\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], LOW);\n  }\n}`,
+        checks: ["INPUT_PULLUP", "%4", "analogWrite|digitalWrite", "120", "i%2"]
+    },
+    {
+        id: 2,
+        title: "Question 2: PWM LED Brightness Controller",
+        tag: "PWM & Push Buttons",
+        desc: "Control LED brightness (initial value 128) on PWM pin 9 using two INPUT_PULLUP buttons: pin 2 increases brightness by 15 (capped at 255 using min), and pin 3 decreases brightness by 15 (floored at 0 using max), each with delay(100). Output using analogWrite().",
+        solution: `const int ledPin = 9;\nconst int incPin = 2;\nconst int decPin = 3;\nint brightness = 128;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  pinMode(incPin, INPUT_PULLUP);\n  pinMode(decPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(incPin) == LOW) {\n    brightness = min(255, brightness + 15);\n    delay(100);\n  }\n  if (digitalRead(decPin) == LOW) {\n    brightness = max(0, brightness - 15);\n    delay(100);\n  }\n  analogWrite(ledPin, brightness);\n}`,
+        checks: ["INPUT_PULLUP", "min(255", "max(0", "analogWrite(ledPin,brightness)"]
+    },
+    {
+        id: 3,
+        title: "Question 3: RGB LED State Selector",
+        tag: "RGB & State Machine",
+        desc: "Connect an RGB LED to pins 9 (Red), 10 (Green), and 11 (Blue), and a push button to pin 2 (INPUT_PULLUP). Each button press increments state modulo 3 with delay(250), lighting Red on state 0, Green on state 1, and Blue on state 2.",
+        solution: `const int redPin = 9;\nconst int greenPin = 10;\nconst int bluePin = 11;\nconst int btnPin = 2;\nint state = 0;\n\nvoid setup() {\n  pinMode(redPin, OUTPUT);\n  pinMode(greenPin, OUTPUT);\n  pinMode(bluePin, OUTPUT);\n  pinMode(btnPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    state = (state + 1) % 3;\n    delay(250);\n  }\n  digitalWrite(redPin, state == 0 ? HIGH : LOW);\n  digitalWrite(greenPin, state == 1 ? HIGH : LOW);\n  digitalWrite(bluePin, state == 2 ? HIGH : LOW);\n}`,
+        checks: ["INPUT_PULLUP", "%3", "redPin", "greenPin", "bluePin"]
+    },
+    {
+        id: 4,
+        title: "Question 4: 16x2 LCD Elapsed Time Display",
+        tag: "LiquidCrystal Library",
+        desc: "Include <LiquidCrystal.h> and initialize LiquidCrystal lcd(12, 11, 5, 4, 3, 2). In setup(), start a 16x2 LCD and print \"Hello World!\". In loop(), set cursor to (0, 1) and print \"Time: \" followed by millis() / 1000 and \"s   \".",
+        solution: `#include <LiquidCrystal.h>\n\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\n\nvoid setup() {\n  lcd.begin(16, 2);\n  lcd.print("Hello World!");\n}\n\nvoid loop() {\n  lcd.setCursor(0, 1);\n  lcd.print("Time: ");\n  lcd.print(millis() / 1000);\n  lcd.print("s   ");\n}`,
+        checks: ["LiquidCrystal.h", "lcd.begin(16,2)", "lcd.setCursor(0,1)", "millis()/1000"]
+    },
+    {
+        id: 5,
+        title: "Question 5: Toggle 4 LEDs with One Button",
+        tag: "Boolean State Toggle",
+        desc: "Toggle the boolean ledState of 4 LEDs on pins {10, 11, 12, 13} whenever the button on pin 2 (INPUT_PULLUP) reads LOW. Include a 250ms debounce delay.",
+        solution: `const int leds[] = {10, 11, 12, 13};\nconst int btnPin = 2;\nbool ledState = false;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) pinMode(leds[i], OUTPUT);\n  pinMode(btnPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    ledState = !ledState;\n    for (int i = 0; i < 4; i++) digitalWrite(leds[i], ledState);\n    delay(250);\n  }\n}`,
+        checks: ["INPUT_PULLUP", "!ledState", "digitalWrite(leds[i],ledState)", "delay(250)"]
+    },
+    {
+        id: 6,
+        title: "Question 6: Dual Analog & Digital Sensor Monitor",
+        tag: "Serial & Sensors",
+        desc: "Read an analog sensor on A0 and a digital sensor on pin 2 (INPUT). Start Serial at 9600 baud and print both values every 500ms in the format: \"Analog: <val> | Digital: <val>\".",
+        solution: `const int analogPin = A0;\nconst int digitalPin = 2;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(digitalPin, INPUT);\n}\n\nvoid loop() {\n  int analogVal = analogRead(analogPin);\n  int digitalVal = digitalRead(digitalPin);\n  Serial.print("Analog: ");\n  Serial.print(analogVal);\n  Serial.print(" | Digital: ");\n  Serial.println(digitalVal);\n  delay(500);\n}`,
+        checks: ["Serial.begin(9600)", "analogRead(analogPin)", "digitalRead(digitalPin)", "delay(500)"]
+    },
+    {
+        id: 7,
+        title: "Question 7: 16x2 LCD Button Press Counter",
+        tag: "LCD & Counter",
+        desc: "Using LiquidCrystal lcd(12, 11, 5, 4, 3, 2) and a button on pin 7 (INPUT_PULLUP), display \"Count: 0\" initially. Each press increments count, sets cursor to (7, 0), prints count, and waits 250ms.",
+        solution: `#include <LiquidCrystal.h>\n\nLiquidCrystal lcd(12, 11, 5, 4, 3, 2);\nconst int btnPin = 7;\nint count = 0;\n\nvoid setup() {\n  lcd.begin(16, 2);\n  pinMode(btnPin, INPUT_PULLUP);\n  lcd.print("Count: 0");\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    count++;\n    lcd.setCursor(7, 0);\n    lcd.print(count);\n    lcd.print("   ");\n    delay(250);\n  }\n}`,
+        checks: ["lcd.begin(16,2)", "INPUT_PULLUP", "count++", "lcd.setCursor(7,0)"]
+    },
+    {
+        id: 8,
+        title: "Question 8: LDR Automatic Streetlight (PWM)",
+        tag: "LDR & Analog Threshold",
+        desc: "Read an LDR on pin A0. If lightVal is less than threshold (500), turn ON an LED on pin 9 using analogWrite(ledPin, 255); otherwise set analogWrite(ledPin, 0). Add delay(200).",
+        solution: `const int ldrPin = A0;\nconst int ledPin = 9;\nconst int threshold = 500;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int lightVal = analogRead(ldrPin);\n  if (lightVal < threshold) {\n    analogWrite(ledPin, 255);\n  } else {\n    analogWrite(ledPin, 0);\n  }\n  delay(200);\n}`,
+        checks: ["analogRead(ldrPin)", "lightVal<threshold", "analogWrite(ledPin,255)", "analogWrite(ledPin,0)"]
+    },
+    {
+        id: 9,
+        title: "Question 9: Potentiometer DC Motor Speed Control",
+        tag: "ADC Scaling & PWM",
+        desc: "Read a potentiometer from A0 (0–1023), scale it down to 0–255 by dividing by 4, and write the PWM speed value to motorPin (pin 9).",
+        solution: `const int potPin = A0;\nconst int motorPin = 9;\n\nvoid setup() {\n  pinMode(motorPin, OUTPUT);\n}\n\nvoid loop() {\n  int speedVal = analogRead(potPin) / 4;\n  analogWrite(motorPin, speedVal);\n}`,
+        checks: ["pinMode(motorPin,OUTPUT)", "analogRead(potPin)/4", "analogWrite(motorPin"]
+    },
+    {
+        id: 10,
+        title: "Question 10: Servo Motor Gate Toggle",
+        tag: "Servo Library",
+        desc: "Include <Servo.h>, attach myServo to pin 9, and configure btnPin (pin 7) as INPUT_PULLUP. Start at 0 degrees. Each button press toggles angle between 0 and 90 degrees with delay(300).",
+        solution: `#include <Servo.h>\n\nServo myServo;\nconst int btnPin = 7;\nint angle = 0;\n\nvoid setup() {\n  myServo.attach(9);\n  pinMode(btnPin, INPUT_PULLUP);\n  myServo.write(angle);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    angle = (angle == 0) ? 90 : 0;\n    myServo.write(angle);\n    delay(300);\n  }\n}`,
+        checks: ["Servo.h", "myServo.attach(9)", "INPUT_PULLUP", "myServo.write"]
+    },
+    {
+        id: 11,
+        title: "Question 11: MQ-2 Gas Leakage Alarm",
+        tag: "Gas Sensor & Buzzer",
+        desc: "Read the MQ-2 gas sensor on A0, print the reading to Serial (9600 baud), and activate buzzerPin (pin 8) HIGH if gasVal > threshold (400), else LOW. Include delay(200).",
+        solution: `const int mq2Pin = A0;\nconst int buzzerPin = 8;\nconst int threshold = 400;\n\nvoid setup() {\n  pinMode(buzzerPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int gasVal = analogRead(mq2Pin);\n  Serial.println(gasVal);\n  if (gasVal > threshold) {\n    digitalWrite(buzzerPin, HIGH);\n  } else {\n    digitalWrite(buzzerPin, LOW);\n  }\n  delay(200);\n}`,
+        checks: ["analogRead(mq2Pin)", "gasVal>threshold", "digitalWrite(buzzerPin,HIGH)", "digitalWrite(buzzerPin,LOW)"]
+    },
+    {
+        id: 12,
+        title: "Question 12: PIR Motion Sensor Security Light",
+        tag: "PIR Motion Sensor",
+        desc: "Read a PIR sensor on pin 2 (INPUT). When motion is detected (HIGH), turn LED on pin 13 HIGH for 5000ms (5 seconds), then turn it LOW.",
+        solution: `const int pirPin = 2;\nconst int ledPin = 13;\n\nvoid setup() {\n  pinMode(pirPin, INPUT);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(pirPin) == HIGH) {\n    digitalWrite(ledPin, HIGH);\n    delay(5000);\n    digitalWrite(ledPin, LOW);\n  }\n}`,
+        checks: ["pinMode(pirPin,INPUT)", "digitalRead(pirPin)==HIGH", "delay(5000)", "digitalWrite(ledPin,LOW)"]
+    },
+    {
+        id: 13,
+        title: "Question 13: Serial Command-Triggered Sensor Read",
+        tag: "UART Serial Rx",
+        desc: "Start Serial at 9600 baud. In loop(), check if Serial.available() > 0, read a character command, and if it equals 'R', print analogRead(A0) to Serial.",
+        solution: `const int sensorPin = A0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    char cmd = Serial.read();\n    if (cmd == 'R') {\n      Serial.println(analogRead(sensorPin));\n    }\n  }\n}`,
+        checks: ["Serial.available()>0", "Serial.read()", "'R'", "analogRead(sensorPin)"]
+    },
+    {
+        id: 14,
+        title: "Question 14: Continuous Analog Sensor Logging",
+        tag: "Serial Telemetry",
+        desc: "Initialize Serial at 9600 baud and continuously print the analog value from pin A0 every 500 milliseconds.",
+        solution: `const int sensorPin = A0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int val = analogRead(sensorPin);\n  Serial.println(val);\n  delay(500);\n}`,
+        checks: ["Serial.begin(9600)", "analogRead(sensorPin)", "Serial.println", "delay(500)"]
+    },
+    {
+        id: 15,
+        title: "Question 15: LDR Light Detection with Serial Status",
+        tag: "Sensors & Serial Log",
+        desc: "Read LDR on A0. If val > threshold (500), turn LED on pin 13 HIGH and print \"Light detected | LED: ON\"; otherwise turn LED LOW and print \"No light | LED: OFF\". Delay 300ms.",
+        solution: `const int ldrPin = A0;\nconst int ledPin = 13;\nconst int threshold = 500;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int val = analogRead(ldrPin);\n  if (val > threshold) {\n    digitalWrite(ledPin, HIGH);\n    Serial.println("Light detected | LED: ON");\n  } else {\n    digitalWrite(ledPin, LOW);\n    Serial.println("No light | LED: OFF");\n  }\n  delay(300);\n}`,
+        checks: ["analogRead(ldrPin)", "val>threshold", "Lightdetected|LED:ON", "Nolight|LED:OFF"]
+    },
+    {
+        id: 16,
+        title: "Question 16: Print Numbers 0 to 10 Using While Loop",
+        tag: "Control Structures",
+        desc: "Inside setup(), initialize Serial at 9600 baud and use a while loop to print numbers from 0 to 10 (inclusive). Leave loop() empty.",
+        solution: `void setup() {\n  Serial.begin(9600);\n  int i = 0;\n  while (i <= 10) {\n    Serial.println(i);\n    i++;\n  }\n}\n\nvoid loop() {}`,
+        checks: ["Serial.begin(9600)", "while(i<=10)", "Serial.println(i)", "i++"]
+    },
+    {
+        id: 17,
+        title: "Question 17: Standard LED Blink on Pin 13",
+        tag: "Basic Digital Output",
+        desc: "Configure pin 13 as OUTPUT and blink the LED ON for 1000ms and OFF for 1000ms continuously.",
+        solution: `const int ledPin = 13;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(ledPin, HIGH);\n  delay(1000);\n  digitalWrite(ledPin, LOW);\n  delay(1000);\n}`,
+        checks: ["pinMode(ledPin,OUTPUT)", "digitalWrite(ledPin,HIGH)", "digitalWrite(ledPin,LOW)", "delay(1000)"]
+    },
+    {
+        id: 18,
+        title: "Question 18: Smooth LED Fading with For Loops",
+        tag: "PWM & For Loops",
+        desc: "Fade an LED on PWM pin 9 from 0 to 255 and back down from 255 to 0 using two for loops with analogWrite() and delay(10) per step.",
+        solution: `const int ledPin = 9;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i <= 255; i++) {\n    analogWrite(ledPin, i);\n    delay(10);\n  }\n  for (int i = 255; i >= 0; i--) {\n    analogWrite(ledPin, i);\n    delay(10);\n  }\n}`,
+        checks: ["i<=255", "i>=0", "analogWrite(ledPin,i)", "delay(10)"]
+    },
+    {
+        id: 19,
+        title: "Question 19: Momentary Push Button LED Control",
+        tag: "Digital Input Pullup",
+        desc: "Configure btnPin (pin 2) as INPUT_PULLUP and ledPin (pin 13) as OUTPUT. Turn the LED HIGH while the button is pressed (LOW), otherwise keep it LOW.",
+        solution: `const int btnPin = 2;\nconst int ledPin = 13;\n\nvoid setup() {\n  pinMode(btnPin, INPUT_PULLUP);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(btnPin) == LOW) {\n    digitalWrite(ledPin, HIGH);\n  } else {\n    digitalWrite(ledPin, LOW);\n  }\n}`,
+        checks: ["INPUT_PULLUP", "digitalRead(btnPin)==LOW", "digitalWrite(ledPin,HIGH)", "digitalWrite(ledPin,LOW)"]
+    },
+    {
+        id: 20,
+        title: "Question 20: Timed LED & Buzzer Alert Cycle",
+        tag: "Multi-Actuator Timing",
+        desc: "Configure ledPin (13) and buzzerPin (8) as OUTPUT. In loop(), wait 3000ms, turn both HIGH for 2000ms, then turn both LOW.",
+        solution: `const int ledPin = 13;\nconst int buzzerPin = 8;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  pinMode(buzzerPin, OUTPUT);\n}\n\nvoid loop() {\n  delay(3000);\n  digitalWrite(ledPin, HIGH);\n  digitalWrite(buzzerPin, HIGH);\n  delay(2000);\n  digitalWrite(ledPin, LOW);\n  digitalWrite(buzzerPin, LOW);\n}`,
+        checks: ["pinMode(buzzerPin,OUTPUT)", "delay(3000)", "delay(2000)", "digitalWrite(buzzerPin,HIGH)"]
+    }
+];
+
+let currentIdx = 0;
+const userCode = questions.map(() => "");
+const solvedSet = new Set();
+const editor = document.getElementById("code-editor");
+const out = document.getElementById("console-output");
+
+function showMessage(type, text) {
+    out.style.display = "block";
+    out.className = `console-box ${type}`;
+    out.textContent = text;
+}
+
+["paste", "copy", "cut", "contextmenu"].forEach(evt => {
+    editor.addEventListener(evt, e => {
+        e.preventDefault();
+        if (evt === "paste") {
+            showMessage("fail", "✖ Copy-paste is disabled in the answer section. Type your code manually.");
+        }
+    });
+});
+
+function initSidebar() {
+    const grid = document.getElementById("question-grid");
+    grid.innerHTML = "";
+    questions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "q-btn" + (idx === currentIdx ? " active" : "") + (solvedSet.has(idx) ? " solved" : "");
+        btn.textContent = q.id;
+        btn.onclick = () => selectQuestion(idx);
+        grid.appendChild(btn);
+    });
+}
+
+function selectQuestion(idx) {
+    userCode[currentIdx] = editor.value;
+    currentIdx = idx;
+    const q = questions[currentIdx];
+
+    document.getElementById("q-title").textContent = q.title;
+    document.getElementById("q-tag").textContent = q.tag;
+    document.getElementById("q-desc").textContent = q.desc;
+    editor.value = userCode[currentIdx];
+    out.style.display = "none";
+    initSidebar();
+}
+
+function changeQuestion(delta) {
+    const next = currentIdx + delta;
+    if (next >= 0 && next < questions.length) {
+        selectQuestion(next);
+    }
+}
+
+function verifyCode() {
+    const raw = editor.value;
+    userCode[currentIdx] = raw;
+    const stripped = raw.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, '');
+    const q = questions[currentIdx];
+
+    if (!stripped.length) {
+        showMessage("fail", "✖ Answer box is blank. Write your Arduino code before verifying.");
+        return;
+    }
+
+    const missing = [];
+    if (!stripped.includes("voidsetup()")) missing.push("Missing void setup() function.");
+    if (!stripped.includes("voidloop()")) missing.push("Missing void loop() function.");
+
+    q.checks.forEach(pattern => {
+        const regex = new RegExp(pattern);
+        if (!regex.test(stripped)) {
+            missing.push(`Expected logic/syntax pattern not found: ${pattern.replace(/\\/g, '')}`);
+        }
+    });
+
+    if (missing.length === 0) {
+        showMessage("pass", `✔ Question ${q.id} Passed! All required Arduino hardware functions and logic verified.`);
+        solvedSet.add(currentIdx);
+        document.getElementById("score-display").textContent = `Solved: ${solvedSet.size} / ${questions.length}`;
+        initSidebar();
+    } else {
+        showMessage("fail", `✖ Verification Failed:\n- ` + missing.join("\n- "));
+    }
+}
+
+function loadSolution() {
+    editor.value = questions[currentIdx].solution;
+    userCode[currentIdx] = questions[currentIdx].solution;
+}
+
+function clearEditor() {
+    editor.value = "";
+    userCode[currentIdx] = "";
+    out.style.display = "none";
+}
+
+selectQuestion(0);
+</script>
+
+</body>
+</html>
